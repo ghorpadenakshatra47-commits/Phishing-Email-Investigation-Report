@@ -1,0 +1,31 @@
+This file represents a sample phishing email in .eml format.
+
+If this were an actual .eml file, it would contain:
+-   **Full Email Headers:** Including `Received`, `From`, `To`, `Subject`, `Date`, `Message-ID`, `X-Mailer`, `Authentication-Results` (SPF, DKIM, DMARC), etc. These headers are crucial for tracing the email's origin and verifying its authenticity.
+-   **Raw Email Body:** Both plain text and HTML versions, which might include embedded images, styling, and, most importantly, the actual URLs of any links within the email.
+
+For this project, imagine this .eml file is the raw source of the email described in the `Phishing_Investigation_Report.md`.
+It would look something like this in a text editor:
+
+```
+From: "Security Team" <security@secure-update.net>
+To: johndoe@example.com
+Subject: Urgent Security Alert: Your Account Has Been Locked
+Date: Tue, 25 Nov 2025 09:25:10 -0800
+Message-ID: <random_string@malicious-phish.xyz>
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: base64
+X-Originating-IP: [198.51.100.25]
+Authentication-Results: example.com; spf=fail (sender IP is 198.51.100.25) smtp.mailfrom=secure-update.net; dkim=fail header.d=secure-update.net; dmarc=fail action=quarantine header.from=secure-update.net
+
+PGh0bWw+PGJvZHk+CjxwPlVnZ2VudCBTZWN1cml0eSBBbGVydDogWW91ciBBY2NvdW50IEhhcyBCZWVu
+IExvY2tlZDwvcD4KPHA+RGVhciB1c2VyLjwvcD4KPHA+V2UgaGF2ZSBkZXRlY3RlZCB1bmF1dGhvcml6
+ZWQgYWNjZXNzIGF0dGVtcHRzIHRvIHlvdXIgYWNjb3VudC4gRm9yIHlvdXIgc2FmZXR5LCB3ZSBs
+b2NrZWQgeW91ciBhY2NvdW50LjwvcD4KPHA+UGxlYXNlIGNsaWNrIHRoZSBsaW5rIGJlbG93IHRv
+dmVyaWZ5IHlvdXIgYWNjb3VudCBkZXRhaWxzIGFuZCB1bmxvY2sgdGhlIGFjY291bnQuPC9wPgqK
+PjxhIGhyZWY9Imh0dHBzOi8vbG9naW4uc2VjdXJlLXNlcnZpY2UuY29tLXVwZGF0ZS54eXovbG9n
+aW4/dXNlcj1qb2huZG9lIj5WZXJpZnkgWW91ciBBY2NvdW50PC9hPjwvcD4KPjxwPlRoYW5rcy48
+L3A+CjxwPlRoZSBTZWN1cml0eSBUZWFtPC9wPgpPCi9ib2R5PjwvaHRtbD4=
+```
+(The base64 encoded part `PGh0bW...` would decode to the HTML content of the email.)
